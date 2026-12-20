@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Keyla — Teclado Traductor IA en Tiempo Real</title>
+  <meta name="description" content="Aprende idiomas mientras escribes: barra de traducción en vivo sobre el teclado, vocabulario con un toque, pronunciación y repetición espaciada." />
+  <meta name="theme-color" content="#F4511E" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="Keyla logo" class="brand-logo" width="36" height="36" />
+          <div class="brand-text">
+            <h1 class="brand-title">Keyla</h1>
+            <span class="brand-subtitle">AI Translator Keyboard</span>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <button class="nav-pill active" data-tab="keyboard" id="nav-desktop-keyboard">
+            <span class="nav-icon" aria-hidden="true">⌨️</span>
+            <span>Teclado</span>
+          </button>
+          <button class="nav-pill" data-tab="vocab" id="nav-desktop-vocab">
+            <span class="nav-icon" aria-hidden="true">🔖</span>
+            <span>Vocabulario</span>
+            <span class="nav-badge" id="badge-vocab-desktop">0</span>
+          </button>
+          <button class="nav-pill" data-tab="review" id="nav-desktop-review">
+            <span class="nav-icon" aria-hidden="true">⚡</span>
+            <span>Repaso</span>
+            <span class="nav-badge accent" id="badge-due-desktop">0</span>
+          </button>
+          <button class="nav-pill" data-tab="settings" id="nav-desktop-settings">
+            <span class="nav-icon" aria-hidden="true">⚙️</span>
+            <span>Ajustes</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="engine-chip" id="btn-engine-status" title="Configurar motor de traducción híbrido">
+            <span class="engine-dot" id="engine-dot"></span>
+            <span id="engine-label">Gratis en vivo</span>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="main-content">
+      <!-- ==================== TAB 1: TECLADO EN VIVO ==================== -->
+      <section class="tab-panel active" id="panel-keyboard" aria-labelledby="nav-desktop-keyboard">
+        <div class="keyboard-layout">
+          <!-- Primary Interactive Phone/Chat + Keyla Bar + Keyboard Stage -->
+          <div class="composer-stage">
+            <!-- App Context Strip -->
+            <div class="chat-header">
+              <div class="chat-context-pills" role="tablist" aria-label="Contexto de app">
+                <button class="context-pill active" data-context="whatsapp" id="ctx-whatsapp">WhatsApp</button>
+                <button class="context-pill" data-context="instagram" id="ctx-instagram">Instagram</button>
+                <button class="context-pill" data-context="email" id="ctx-email">Email</button>
+                <button class="context-pill" data-context="notes" id="ctx-notes">Notas</button>
+              </div>
+              <div class="chat-header-actions">
+                <button class="ghost-btn sm" id="btn-paste-translate" title="Traducir texto del portapapeles o pegado">
+                  📋 Traducir texto
+                </button>
+                <button class="ghost-btn sm" id="btn-clear-chat" title="Limpiar mensajes">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+
+            <!-- Message History Feed -->
+            <div class="chat-feed" id="chat-feed" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Active Input Field -->
+            <div class="input-dock">
+              <div class="input-wrapper">
+                <textarea
+                  id="message-input"
+                  class="message-input"
+                  rows="1"
+                  placeholder="Escribe aquí en tu idioma o toca el teclado Keyla..."
+                  aria-label="Escribe tu mensaje"
+                  spellcheck="true"
+                ></textarea>
+                <div class="input-actions">
+                  <button class="input-action-btn" id="btn-clear-input" title="Borrar texto" hidden aria-label="Borrar texto">✕</button>
+                  <button class="send-btn" id="btn-send-original" title="Enviar texto original" aria-label="Enviar mensaje">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- KEYLA LIVE TRANSLATION BAR (Hero Feature directly above the keyboard) -->
+            <div class="keyla-bar" id="keyla-bar" aria-label="Barra de traducción en vivo Keyla">
+              <div class="keyla-bar-controls">
+                <div class="lang-switcher">
+                  <select id="select-source-lang" class="lang-select" aria-label="Idioma de origen"></select>
+                  <button class="swap-btn" id="btn-swap-langs" title="Intercambiar idiomas" aria-label="Intercambiar idiomas">
+                    ⇄
+                  </button>
+                  <select id="select-target-lang" class="lang-select target" aria-label="Idioma que estás aprendiendo"></select>
+                </div>
+
+                <div class="bar-right-controls">
+                  <select id="select-tone" class="tone-select" aria-label="Tono de traducción IA" title="Tono de traducción">
+                    <option value="natural">Natural</option>
+                    <option value="casual">Casual</option>
+                    <option value="formal">Formal</option>
+                    <option value="friendly">Cercano</option>
+                  </select>
+                  <button class="bar-icon-btn" id="btn-speak-translation" title="Escuchar traducción completa" aria-label="Escuchar traducción">
+                    🔊
+                  </button>
+                  <button class="bar-icon-btn" id="btn-copy-translation" title="Copiar traducción" aria-label="Copiar traducción">
+                    📋
+                  </button>
+                  <button class="bar-ai-btn" id="btn-ai-enhance" title="Mejorar traducción con IA contextual">
+                    ✨ IA
+                  </button>
+                  <button class="bar-apply-btn" id="btn-use-translation" title="Usar y enviar la traducción">
+                    Usar ↗
+                  </button>
+                </div>
+              </div>
+
+              <!-- Translated Output with Interactive Tappable Words -->
+              <div class="translation-output-wrap">
+                <div class="translation-chips" id="translation-chips" aria-live="polite">
+                  <span class="translation-placeholder">Escribe arriba y verás tu frase traducida aquí en tiempo real. Toca cualquier palabra para guardarla.</span>
+                </div>
+                <div class="translation-meta" id="translation-meta">
+                  <span class="meta-hint" id="meta-hint">💡 1 toque guarda palabra · Doble toque pronuncia</span>
+                  <span class="meta-source" id="meta-source">Listo</span>
+                </div>
+              </div>
+
+              <!-- Quick Starter Phrases (shown when input is empty or toggleable) -->
+              <div class="quick-phrases" id="quick-phrases" aria-label="Frases rápidas de ejemplo">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- KEYLA TACTILE ON-SCREEN KEYBOARD -->
+            <div class="keyla-keyboard" id="keyla-keyboard" role="group" aria-label="Teclado en pantalla Keyla">
+              <!-- Emoji Picker Drawer (hidden by default) -->
+              <div class="emoji-drawer" id="emoji-drawer" hidden>
+                <div class="emoji-drawer-head">
+                  <input type="text" id="emoji-search" class="emoji-search" placeholder="Buscar emoji (ej. feliz, fuego, café)..." aria-label="Buscar emoji" />
+                  <button class="ghost-btn sm" id="btn-close-emoji">ABC</button>
+                </div>
+                <div class="emoji-grid" id="emoji-grid"></div>
+              </div>
+
+              <!-- Keyboard Keys Container -->
+              <div class="keyboard-rows" id="keyboard-rows">
+                <!-- Rendered by keyboard.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Companion Sidebar (Quick Clipboard, Saved Words Preview, Learning Streak) -->
+          <aside class="companion-aside" aria-label="Panel rápido de aprendizaje">
+            <div class="aside-card streak-card">
+              <div class="streak-row">
+                <div>
+                  <span class="aside-eyebrow">Progreso de hoy</span>
+                  <div class="streak-main">
+                    <span class="streak-num" id="aside-words-count">0</span>
+                    <span class="streak-unit">palabras guardadas</span>
+                  </div>
+                </div>
+                <div class="streak-flame" title="Racha activa">
+                  <span>🔥</span>
+                  <strong id="aside-streak-days">1</strong>
+                </div>
+              </div>
+              <p class="aside-caption" id="aside-due-text">Toca palabras en la barra naranja mientras chateas para aprender sin esfuerzo.</p>
+              <button class="primary-btn full" id="btn-aside-start-review">Practicar repaso rápido</button>
+            </div>
+
+            <div class="aside-card">
+              <div class="aside-card-head">
+                <h2>Traductor rápido</h2>
+                <span class="mini-tag">Portapapeles</span>
+              </div>
+              <textarea id="quick-paste-input" class="quick-paste-input" rows="3" placeholder="Pega un mensaje que recibiste para traducirlo al instante..."></textarea>
+              <div class="quick-paste-actions">
+                <button class="secondary-btn sm" id="btn-quick-paste-translate">Traducir ahora</button>
+                <button class="ghost-btn sm" id="btn-quick-paste-listen">🔊 Escuchar</button>
+              </div>
+              <div class="quick-paste-result" id="quick-paste-result" hidden></div>
+            </div>
+
+            <div class="aside-card">
+              <div class="aside-card-head">
+                <h2>Guardadas recientemente</h2>
+                <button class="link-btn" id="btn-see-all-vocab">Ver todas</button>
+              </div>
+              <ul class="recent-words-list" id="recent-words-list">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: VOCABULARIO ==================== -->
+      <section class="tab-panel" id="panel-vocab" aria-labelledby="nav-desktop-vocab">
+        <div class="page-container">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Tu Vocabulario</h2>
+              <p class="page-subtitle">Cada palabra que tocas en la barra de traducción se guarda aquí con su frase de contexto.</p>
+            </div>
+            <button class="primary-btn" id="btn-open-add-word">+ Añadir palabra</button>
+          </div>
+
+          <div class="vocab-toolbar">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="vocab-search" placeholder="Buscar palabra, traducción o frase..." aria-label="Buscar en vocabulario" />
+            </div>
+            <div class="filter-pills" id="vocab-filters">
+              <button class="filter-pill active" data-filter="all">Todas</button>
+              <button class="filter-pill" data-filter="due">Por repasar</button>
+              <button class="filter-pill" data-filter="mastered">Dominadas</button>
+            </div>
+          </div>
+
+          <div class="vocab-grid" id="vocab-grid">
+            <!-- Populated by srs.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: REPASO (SRS + QUIZ) ==================== -->
+      <section class="tab-panel" id="panel-review" aria-labelledby="nav-desktop-review">
+        <div class="page-container narrow">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Repetición Espaciada</h2>
+              <p class="page-subtitle">Recuerda las palabras que usaste en tus mensajes con tarjetas inteligentes y mini-quizzes.</p>
+            </div>
+            <div class="mode-switch" role="tablist">
+              <button class="mode-btn active" data-review-mode="flashcards" id="mode-flashcards">Tarjetas</button>
+              <button class="mode-btn" data-review-mode="quiz" id="mode-quiz">Mini-Quiz</button>
+            </div>
+          </div>
+
+          <div class="review-stats-strip">
+            <div class="stat-pill">
+              <span class="stat-label">Pendientes hoy</span>
+              <strong class="stat-val" id="stat-due">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Dominadas</span>
+              <strong class="stat-val" id="stat-mastered">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Racha</span>
+              <strong class="stat-val" id="stat-streak">1 día</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Precisión</span>
+              <strong class="stat-val" id="stat-accuracy">100%</strong>
+            </div>
+          </div>
+
+          <!-- Flashcards View -->
+          <div class="review-stage" id="stage-flashcards">
+            <!-- Rendered by srs.js -->
+          </div>
+
+          <!-- Mini-Quiz View -->
+          <div class="review-stage" id="stage-quiz" hidden>
+            <!-- Rendered by srs.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: AJUSTES (MOTOR HÍBRIDO + TECLADO) ==================== -->
+      <section class="tab-panel" id="panel-settings" aria-labelledby="nav-desktop-settings">
+        <div class="page-container narrow">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Ajustes de Keyla</h2>
+              <p class="page-subtitle">Personaliza el teclado y configura el motor híbrido de traducción gratuita + IA.</p>
+            </div>
+          </div>
+
+          <!-- Hybrid AI Engine Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Motor de Traducción Híbrido</h3>
+                <p>Traduce gratis al instante mientras escribes y, si quieres, conecta Gemini u OpenAI para traducciones naturales con tono y contexto.</p>
+              </div>
+              <span class="status-pill" id="settings-ai-status">Modo Gratuito</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="setting-ai-provider">Proveedor de IA (opcional)</label>
+                <select id="setting-ai-provider" class="form-input">
+                  <option value="free">Solo traducción gratuita en vivo (sin API key)</option>
+                  <option value="gemini">Híbrido + Google Gemini (gemini-2.5-flash)</option>
+                  <option value="openai">Híbrido + OpenAI (gpt-4o-mini)</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="field-api-key" hidden>
+                <label for="setting-api-key">Tu API Key (guardada solo en tu navegador)</label>
+                <div class="input-with-btn">
+                  <input type="password" id="setting-api-key" class="form-input" placeholder="Pega tu API key de Gemini u OpenAI..." autocomplete="off" />
+                  <button class="secondary-btn sm" id="btn-test-ai" type="button">Probar</button>
+                </div>
+                <small class="field-hint" id="api-key-hint">La clave nunca se envía a servidores propios; se llama directamente desde tu navegador al proveedor elegido.</small>
+              </div>
+
+              <div class="form-field" id="field-auto-ai" hidden>
+                <label class="toggle-row">
+                  <span>
+                    <strong>Mejorar automáticamente con IA al pausar</strong>
+                    <small>Como Keyla Pro: traduce gratis al instante y pule con IA tras 1 segundo de pausa.</small>
+                  </span>
+                  <input type="checkbox" id="setting-auto-ai" class="toggle-input" checked />
+                </label>
+              </div>
+
+              <div class="form-field">
+                <label class="toggle-row">
+                  <span>
+                    <strong>Usar traductor online gratuito (MyMemory)</strong>
+                    <small>Desactívalo si prefieres usar únicamente el diccionario offline integrado.</small>
+                  </span>
+                  <input type="checkbox" id="setting-online-free" class="toggle-input" checked />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyboard Preferences Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Preferencias del Teclado</h3>
+                <p>Ajusta sonido, vibración, apariencia y comportamiento al escribir.</p>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span>
+                  <strong>Sonido táctil de teclas</strong>
+                  <small>Reproduce un clic suave al pulsar teclas en pantalla.</small>
+                </span>
+                <input type="checkbox" id="setting-sound" class="toggle-input" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span>
+                  <strong>Vibración háptica (móvil)</strong>
+                  <small>Vibración ligera al tocar cada tecla si tu dispositivo lo soporta.</small>
+                </span>
+                <input type="checkbox" id="setting-haptics" class="toggle-input" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span>
+                  <strong>Mostrar teclado en pantalla</strong>
+                  <small>En escritorio puedes ocultarlo si prefieres escribir solo con tu teclado físico.</small>
+                </span>
+                <input type="checkbox" id="setting-show-keyboard" class="toggle-input" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span>
+                  <strong>Modo oscuro</strong>
+                  <small>Interfaz cálida nocturna para reducir fatiga visual.</small>
+                </span>
+                <input type="checkbox" id="setting-dark-mode" class="toggle-input" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Data Management Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Datos y Vocabulario</h3>
+                <p>Exporta tu mazo de vocabulario como copia de seguridad o importa palabras.</p>
+              </div>
+            </div>
+            <div class="settings-actions">
+              <button class="secondary-btn" id="btn-export-vocab">Exportar vocabulario (.json)</button>
+              <label class="secondary-btn file-btn">
+                Importar (.json)
+                <input type="file" id="input-import-vocab" accept="application/json" hidden />
+              </label>
+              <button class="danger-ghost-btn" id="btn-reset-data">Restablecer datos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+      <button class="bottom-nav-btn active" data-tab="keyboard" id="nav-mobile-keyboard">
+        <span class="bnav-icon">⌨️</span>
+        <span>Teclado</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="vocab" id="nav-mobile-vocab">
+        <span class="bnav-icon">🔖</span>
+        <span>Vocabulario</span>
+        <span class="bnav-dot" id="badge-vocab-mobile">0</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="review" id="nav-mobile-review">
+        <span class="bnav-icon">⚡</span>
+        <span>Repaso</span>
+        <span class="bnav-dot accent" id="badge-due-mobile">0</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="settings" id="nav-mobile-settings">
+        <span class="bnav-icon">⚙️</span>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Add Custom Word -->
+  <div class="modal-backdrop" id="modal-add-word" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-word-title">
+      <div class="modal-head">
+        <h3 id="modal-add-word-title">Añadir palabra al vocabulario</h3>
+        <button class="icon-btn sm" id="btn-close-word-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="form-add-word" class="form-grid">
+        <div class="form-field">
+          <label for="new-word-target">Palabra en idioma objetivo</label>
+          <input type="text" id="new-word-target" class="form-input" placeholder="Ej. schedule" required />
+        </div>
+        <div class="form-field">
+          <label for="new-word-native">Significado en tu idioma</label>
+          <input type="text" id="new-word-native" class="form-input" placeholder="Ej. horario / agenda" required />
+        </div>
+        <div class="form-field">
+          <label for="new-word-context">Frase de ejemplo (opcional)</label>
+          <input type="text" id="new-word-context" class="form-input" placeholder="Ej. Let's check my schedule for tomorrow." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="btn-cancel-word-modal">Cancelar</button>
+          <button type="submit" class="primary-btn">Guardar palabra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Mobile Paste & Translate -->
+  <div class="modal-backdrop" id="modal-paste" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-paste-title">
+      <div class="modal-head">
+        <h3 id="modal-paste-title">Traducir texto pegado</h3>
+        <button class="icon-btn sm" id="btn-close-paste-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="modal-paste-input">Pega cualquier mensaje o frase</label>
+          <textarea id="modal-paste-input" class="form-input" rows="3" placeholder="Pega aquí el texto que quieres entender..."></textarea>
+        </div>
+        <div class="quick-paste-result" id="modal-paste-result" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="btn-modal-paste-clipboard">Pegar del portapapeles</button>
+          <button type="button" class="primary-btn" id="btn-modal-paste-go">Traducir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

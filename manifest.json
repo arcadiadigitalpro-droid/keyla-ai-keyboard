@@ -1,0 +1,18 @@
+{
+  "name": "Keyla — AI Translator Keyboard",
+  "short_name": "Keyla",
+  "description": "Aprende idiomas mientras escribes: barra de traducción en vivo sobre el teclado, vocabulario con un toque y repaso espaciado.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#F4511E",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

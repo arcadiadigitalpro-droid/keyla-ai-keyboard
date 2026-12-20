@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="keyla-bg" x1="12" y1="8" x2="116" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7849"/>
+      <stop offset="100%" stop-color="#EB4518"/>
+    </linearGradient>
+    <linearGradient id="keyla-tray" x1="64" y1="68" x2="64" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9670" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C9330B" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#keyla-bg)"/>
+  <!-- Left speech bubble (A) -->
+  <path d="M22 36C22 26.0589 30.0589 18 40 18H56C65.9411 18 74 26.0589 74 36C74 45.9411 65.9411 54 56 54H39L27 62L30.5 51.8C25.3 48.6 22 42.7 22 36Z" fill="#FFFFFF"/>
+  <text x="48" y="43" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" fill="#1D1B18">A</text>
+  <!-- Right speech bubble (文) -->
+  <path d="M58 44C58 34.6112 65.6112 27 75 27H89C98.3888 27 106 34.6112 106 44C106 50.2 102.7 55.6 97.7 58.6L101 68L89.5 61H75C65.6112 61 58 53.3888 58 44Z" fill="#FFF2EB" stroke="#EB4518" stroke-width="2.5"/>
+  <text x="82" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="20" fill="#EB4518">文</text>
+  <!-- Keyboard tray -->
+  <rect x="16" y="72" width="96" height="40" rx="11" fill="url(#keyla-tray)"/>
+  <!-- Keycaps row 1 -->
+  <rect x="23" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <rect x="37" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <rect x="51" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <rect x="65" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <rect x="79" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <rect x="93" y="78" width="11" height="10" rx="3" fill="#FFF7F3" fill-opacity="0.92"/>
+  <!-- Keycaps row 2 (with spacebar) -->
+  <rect x="23" y="93" width="16" height="11" rx="3" fill="#FFF7F3" fill-opacity="0.82"/>
+  <rect x="43" y="93" width="42" height="11" rx="3.5" fill="#FFFFFF"/>
+  <rect x="89" y="93" width="15" height="11" rx="3" fill="#FFF7F3" fill-opacity="0.82"/>
+</svg>
