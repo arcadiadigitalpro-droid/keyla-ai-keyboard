@@ -814,8 +814,9 @@ class KeylaApp {
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.className = 'bubble-mini-btn';
-        speakBtn.textContent = '🔊';
+        speakBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
         speakBtn.title = 'Escuchar';
+        speakBtn.setAttribute('aria-label', 'Escuchar mensaje');
         speakBtn.addEventListener('click', () => this.speak(msg.text, msg.lang || this.settings.targetLang));
 
         const copyBtn = document.createElement('button');
