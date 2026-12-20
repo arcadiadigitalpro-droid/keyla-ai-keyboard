@@ -25,13 +25,15 @@ const DEFAULT_SETTINGS = {
   sound: true,
   haptics: true,
   showKeyboard: true,
-  darkMode: false
+  darkMode: false,
+  speechRate: 0.95
 };
 
 class KeylaApp {
   constructor() {
     this.settings = this.loadSettings();
     this.vocab = new VocabStore();
+    this.voices = [];
 
     this.activeTab = 'keyboard';
     this.activeContext = 'whatsapp';
@@ -52,6 +54,7 @@ class KeylaApp {
     this.quizState = null;
 
     this.cacheDom();
+    this.initVoices();
     this.applyTheme();
     this.populateLanguageSelects();
     this.initKeyboard();
@@ -59,6 +62,17 @@ class KeylaApp {
     this.syncSettingsUI();
     this.renderAll();
     this.registerServiceWorker();
+  }
+
+  initVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const load = () => {
+      this.voices = window.speechSynthesis.getVoices() || [];
+    };
+    load();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = load;
+    }
   }
 
   loadSettings() {
@@ -110,6 +124,7 @@ class KeylaApp {
       btnSwapLangs: document.getElementById('btn-swap-langs'),
       selectTone: document.getElementById('select-tone'),
       btnSpeakTranslation: document.getElementById('btn-speak-translation'),
+      btnSpeechRate: document.getElementById('btn-speech-rate'),
       btnCopyTranslation: document.getElementById('btn-copy-translation'),
       btnAiEnhance: document.getElementById('btn-ai-enhance'),
       btnUseTranslation: document.getElementById('btn-use-translation'),
@@ -328,6 +343,13 @@ class KeylaApp {
         return;
       }
       this.speak(this.currentTranslation, this.settings.targetLang);
+    });
+
+    this.dom.btnSpeechRate?.addEventListener('click', () => {
+      const isSlow = this.settings.speechRate < 0.85;
+      this.settings.speechRate = isSlow ? 0.95 : 0.72;
+      this.saveSettings();
+      this.showToast(isSlow ? '🎧 Velocidad normal (1x)' : '🐢 Velocidad lenta para listening (0.75x)');
     });
 
     this.dom.btnCopyTranslation.addEventListener('click', async () => {
@@ -551,6 +573,11 @@ class KeylaApp {
     this.dom.settingDarkMode.checked = this.settings.darkMode;
 
     this.dom.keyboardWrap.classList.toggle('hidden-kbd', !this.settings.showKeyboard);
+    if (this.dom.btnSpeechRate) {
+      const isSlow = this.settings.speechRate < 0.85;
+      this.dom.btnSpeechRate.textContent = isSlow ? '0.75x' : '1x';
+      this.dom.btnSpeechRate.style.color = isSlow ? 'var(--coral-ink)' : '';
+    }
   }
 
   // ==================== INPUT & LIVE TRANSLATION ====================
@@ -772,15 +799,23 @@ class KeylaApp {
     const original = this.dom.messageInput.value.trim();
     if (!original) return;
 
-    const mainText = useTranslation && this.currentTranslation ? this.currentTranslation : original;
-    const subText = useTranslation && this.currentTranslation ? original : this.currentTranslation;
-    const lang = useTranslation ? this.settings.targetLang : this.settings.sourceLang;
+    const translated =
+      this.currentTranslation ||
+      translateOffline(original, this.settings.sourceLang, this.settings.targetLang).translatedText ||
+      '';
+
+    const mainText = useTranslation && translated ? translated : original;
+    const subText = useTranslation && translated ? original : translated;
+    const learnText = translated || original;
+    const learnLang = translated ? this.settings.targetLang : this.settings.sourceLang;
 
     this.messages.push({
       dir: 'sent',
       text: mainText,
       sub: subText && subText !== mainText ? subText : '',
-      lang
+      lang: useTranslation ? this.settings.targetLang : this.settings.sourceLang,
+      learnText,
+      learnLang
     });
 
     this.dom.messageInput.value = '';
@@ -811,21 +846,24 @@ class KeylaApp {
         const actions = document.createElement('span');
         actions.className = 'bubble-actions';
 
+        const listenText = msg.learnText || msg.text;
+        const listenLang = msg.learnLang || msg.lang || this.settings.targetLang;
+
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.className = 'bubble-mini-btn';
         speakBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
-        speakBtn.title = 'Escuchar';
-        speakBtn.setAttribute('aria-label', 'Escuchar mensaje');
-        speakBtn.addEventListener('click', () => this.speak(msg.text, msg.lang || this.settings.targetLang));
+        speakBtn.title = `Escuchar en ${getLangName(listenLang)}`;
+        speakBtn.setAttribute('aria-label', `Escuchar en ${getLangName(listenLang)}`);
+        speakBtn.addEventListener('click', () => this.speak(listenText, listenLang));
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'bubble-mini-btn';
         copyBtn.textContent = 'Copiar';
         copyBtn.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(msg.text); } catch {}
-          this.showToast('Mensaje copiado');
+          try { await navigator.clipboard.writeText(listenText); } catch {}
+          this.showToast('Frase copiada');
         });
 
         actions.append(speakBtn, copyBtn);
@@ -1109,6 +1147,22 @@ class KeylaApp {
   }
 
   // ==================== TTS & UTILS ====================
+  pickNativeVoice(langCode) {
+    const voices = this.voices.length ? this.voices : (window.speechSynthesis.getVoices() || []);
+    if (!voices.length) return null;
+    const targetLocale = getSpeechLang(langCode).toLowerCase();
+    const prefix = langCode.toLowerCase();
+
+    const exact = voices.filter((v) => v.lang?.toLowerCase().replace('_', '-') === targetLocale);
+    const preferredExact = exact.find((v) => /google|natural|samantha|aria|jenny|premium|enhanced/i.test(v.name));
+    if (preferredExact) return preferredExact;
+    if (exact[0]) return exact[0];
+
+    const byPrefix = voices.filter((v) => v.lang?.toLowerCase().startsWith(prefix));
+    const preferredPrefix = byPrefix.find((v) => /google|natural|samantha|aria|jenny/i.test(v.name));
+    return preferredPrefix || byPrefix[0] || null;
+  }
+
   speak(text, langCode, onEnd) {
     if (!('speechSynthesis' in window)) {
       this.showToast('Tu navegador no soporta voz TTS');
@@ -1118,8 +1172,11 @@ class KeylaApp {
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = getSpeechLang(langCode);
-      utter.rate = 0.96;
+      const locale = getSpeechLang(langCode);
+      utter.lang = locale;
+      const voice = this.pickNativeVoice(langCode);
+      if (voice) utter.voice = voice;
+      utter.rate = this.settings.speechRate || 0.95;
       if (onEnd) {
         utter.onend = onEnd;
         utter.onerror = onEnd;
