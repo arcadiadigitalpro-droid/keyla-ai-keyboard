@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left white speech bubble -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,36C24,29.4 29.4,24 36,24H49C55.6,24 61,29.4 61,36C61,42.6 55.6,48 49,48H36L28,54L30.5,47C26.6,44.8 24,40.7 24,36Z" />
+    <!-- Right warm bubble -->
+    <path
+        android:fillColor="#FFF1EB"
+        android:pathData="M48,43C48,36.9 52.9,32 59,32H71C77.1,32 82,36.9 82,43C82,47.2 79.6,50.8 76.1,52.6L78.5,59L70.5,54H59C52.9,54 48,49.1 48,43Z" />
+    <!-- Keyboard tray -->
+    <path
+        android:fillColor="#44FFFFFF"
+        android:pathData="M24,62H84C86.2,62 88,63.8 88,66V82C88,84.2 86.2,86 84,86H24C21.8,86 20,84.2 20,82V66C20,63.8 21.8,62 24,62Z" />
+    <!-- Top keycaps -->
+    <path android:fillColor="#FFFFFF" android:pathData="M25,66h7v6h-7zM35,66h7v6h-7zM45,66h7v6h-7zM55,66h7v6h-7zM65,66h7v6h-7zM75,66h8v6h-8z" />
+    <!-- Spacebar -->
+    <path android:fillColor="#FFFFFF" android:pathData="M37,76h34v6h-34z" />
+</vector>

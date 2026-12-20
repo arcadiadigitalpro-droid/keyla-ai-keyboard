@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="keyla_bg">#FAF7F2</color>
+    <color name="keyla_surface">#FFFFFF</color>
+    <color name="keyla_surface_soft">#F4EFE7</color>
+    <color name="keyla_border">#E6DFD5</color>
+    <color name="keyla_ink">#1C1917</color>
+    <color name="keyla_ink_secondary">#57514A</color>
+    <color name="keyla_ink_muted">#847B70</color>
+    <color name="keyla_coral">#F4511E</color>
+    <color name="keyla_coral_dark">#D93E0F</color>
+    <color name="keyla_coral_soft">#FFF1EB</color>
+    <color name="keyla_coral_border">#FFD3C2</color>
+    <color name="keyla_coral_ink">#C2350B</color>
+    <color name="keyla_kbd_tray">#E8E2D9</color>
+    <color name="keyla_kbd_key">#FFFFFF</color>
+    <color name="keyla_kbd_key_shadow">#C7BEB2</color>
+    <color name="keyla_kbd_special">#DCD5CA</color>
+    <color name="keyla_success">#188652</color>
+</resources>

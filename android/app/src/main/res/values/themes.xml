@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Keyla" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/keyla_coral</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/keyla_coral_ink</item>
+        <item name="android:colorBackground">@color/keyla_bg</item>
+        <item name="android:statusBarColor">@color/keyla_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

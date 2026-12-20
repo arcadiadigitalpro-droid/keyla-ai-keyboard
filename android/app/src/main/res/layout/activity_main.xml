@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/keyla_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Brand Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="Keyla" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Keyla"
+                    android:textColor="@color/keyla_ink"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Teclado Traductor IA + Voces Gemini"
+                    android:textColor="@color/keyla_ink_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CARD 1: ACTIVATE KEYBOARD FOR WHATSAPP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_bar_box"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Activar Keyla en WhatsApp"
+                android:textColor="@color/keyla_ink"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="10dp"
+                android:text="Activa el teclado en Android y selecciónalo para usarlo dentro de WhatsApp, Instagram o cualquier app."
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btn_enable_ime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/keyla_coral"
+                android:textColor="#FFFFFF"
+                android:text="Paso 1: Activar teclado Keyla en Ajustes" />
+
+            <Button
+                android:id="@+id/btn_select_ime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/keyla_ink"
+                android:textColor="#FFFFFF"
+                android:text="Paso 2: Elegir Keyla como teclado activo" />
+
+            <Button
+                android:id="@+id/btn_download_offline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:text="Descargar paquete offline gratis (ES ↔ EN)" />
+
+            <TextView
+                android:id="@+id/txt_offline_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Traducción offline lista al descargar (~30 MB, $0)"
+                android:textColor="@color/keyla_ink_muted"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/edit_test_sandbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip_word"
+                android:padding="12dp"
+                android:hint="Toca aquí para probar tu teclado Keyla..."
+                android:textColor="@color/keyla_ink"
+                android:textSize="14sp"
+                android:inputType="textCapSentences|textMultiLine" />
+        </LinearLayout>
+
+        <!-- CARD 2: GEMINI VOICES & LISTENING STUDIO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_bar_box"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Voces de Gemini y Listening 🎧"
+                android:textColor="@color/keyla_ink"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Pega tu clave gratuita de Google AI Studio (aistudio.google.com/apikey) para usar voces naturales de Gemini y traducciones con tono."
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12.5sp" />
+
+            <EditText
+                android:id="@+id/edit_gemini_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_chip_word"
+                android:padding="11dp"
+                android:hint="AIzaSy... (tu API key de Gemini)"
+                android:inputType="textPassword"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_save_gemini_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/keyla_coral"
+                android:textColor="#FFFFFF"
+                android:text="Guardar API key de Gemini" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Motor de voz para escuchar inglés"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinner_voice_engine"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Voz de Gemini (Hombre / Mujer)"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinner_gemini_voice"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Acento y estilo de pronunciación"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinner_accent"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Tono de traducción con Gemini"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinner_tone"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="4dp" />
+
+            <CheckBox
+                android:id="@+id/check_slow_listening"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Modo listening lento (0.75x)"
+                android:textColor="@color/keyla_ink" />
+
+            <CheckBox
+                android:id="@+id/check_auto_gemini"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mejorar traducción automáticamente con Gemini al pausar"
+                android:textColor="@color/keyla_ink" />
+
+            <CheckBox
+                android:id="@+id/check_haptics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vibración táctil al pulsar teclas"
+                android:textColor="@color/keyla_ink" />
+
+            <Button
+                android:id="@+id/btn_test_voice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:text="🎧 Probar voz ahora en inglés" />
+
+            <TextView
+                android:id="@+id/txt_voice_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Listo para probar voz"
+                android:textColor="@color/keyla_coral_ink"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- CARD 3: LANGUAGES -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_bar_box"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Idiomas predeterminados"
+                android:textColor="@color/keyla_ink"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Tu idioma al escribir"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spinner_source_lang"
+                android:layout_width="match_parent"
+                android:layout_height="44dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Idioma que estás aprendiendo"
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spinner_target_lang"
+                android:layout_width="match_parent"
+                android:layout_height="44dp" />
+        </LinearLayout>
+
+        <!-- CARD 4: SAVED VOCABULARY & QUICK PRACTICE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_bar_box"
+            android:padding="14dp"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/txt_vocab_header"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="4. Tu Vocabulario Guardado"
+                    android:textColor="@color/keyla_ink"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btn_refresh_vocab"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:text="Actualizar" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Toca cualquier palabra en la barra de Keyla mientras chateas en WhatsApp y aparecerá aquí."
+                android:textColor="@color/keyla_ink_secondary"
+                android:textSize="12.5sp" />
+
+            <LinearLayout
+                android:id="@+id/vocab_list_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
